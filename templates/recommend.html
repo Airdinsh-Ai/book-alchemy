@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="topnav">
+    <a href="/">Library</a>
+    <a href="/add_author">Add Author</a>
+    <a href="/add_book">Add Book</a>
+    <a href="/recommend">Recommend</a>
+</nav>
+
+<div class="page">
+
+    <h1>Book Recommendation</h1>
+
+    {% if error %}
+        <p class="no-results">{{ error }}</p>
+    {% elif recommendation %}
+        <div class="detail-card">
+            <p>{{ recommendation }}</p>
+        </div>
+    {% else %}
+        <p class="muted">No recommendation generated.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

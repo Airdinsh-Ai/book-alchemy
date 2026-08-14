@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>My Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="topnav">
+    <a href="/">Library</a>
+    <a href="/add_author">Add Author</a>
+    <a href="/add_book">Add Book</a>
+    <a href="/recommend">Recommend</a>
+</nav>
+
+<div class="page">
+
+    <h1>My Library</h1>
+    <p class="subtitle">Your personal collection of books and authors.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="toolbar">
+        <div class="sort-links">
+            Sort by:
+            <a href="/?sort_by=title{% if query_text %}&q={{ query_text }}{% endif %}"
+               class="{% if sort_by == 'title' %}active{% endif %}">Title</a>
+            <a href="/?sort_by=author{% if query_text %}&q={{ query_text }}{% endif %}"
+               class="{% if sort_by == 'author' %}active{% endif %}">Author</a>
+        </div>
+
+        <form class="search-form" action="/" method="GET">
+            <input type="hidden" name="sort_by" value="{{ sort_by }}">
+            <input type="text" name="q" placeholder="Search by title..." value="{{ query_text }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if no_results %}
+        <p class="no-results">No books found matching "{{ query_text }}".</p>
+    {% endif %}
+
+    <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <a href="{{ url_for('book_detail', book_id=book.id) }}">
+                <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg" alt="Cover of {{ book.title }}" width="110">
+            </a>
+            <h3><a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a></h3>
+            <p>
+                by <a class="author-link" href="{{ url_for('author_detail', author_id=book.author.id) }}">{{ book.author.name }}</a>
+                ({{ book.publication_year }})
+            </p>
+            {% if book.rating %}
+                <p class="rating">Rating: {{ book.rating }}/10</p>
+            {% endif %}
+            <form class="delete-form danger-form" action="{{ url_for('delete_book', book_id=book.id) }}" method="POST"
+                  onsubmit="return confirm('Delete this book?');">
+                <button type="submit">Delete Book</button>
+            </form>
+            <form class="delete-form danger-form" action="{{ url_for('delete_author', author_id=book.author.id) }}" method="POST"
+                  onsubmit="return confirm('Delete author {{ book.author.name }} and ALL their books?');">
+                <button type="submit">Delete Author</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

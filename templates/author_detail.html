@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{ author.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="topnav">
+    <a href="/">Library</a>
+    <a href="/add_author">Add Author</a>
+    <a href="/add_book">Add Book</a>
+    <a href="/recommend">Recommend</a>
+</nav>
+
+<div class="page">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="detail-card">
+        <h1>{{ author.name }}</h1>
+        <p class="muted">
+            {% if author.birth_date %}Born: {{ author.birth_date }}{% endif %}
+            {% if author.date_of_death %} &middot; Died: {{ author.date_of_death }}{% endif %}
+        </p>
+
+        <h2>Books by this author</h2>
+        {% if author.books %}
+            <ul>
+                {% for book in author.books %}
+                    <li><a href="{{ url_for('book_detail', book_id=book.id) }}">{{ book.title }}</a> ({{ book.publication_year }})</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">No books in the library yet.</p>
+        {% endif %}
+
+        <form class="danger-form" action="{{ url_for('delete_author', author_id=author.id) }}" method="POST"
+              onsubmit="return confirm('Delete {{ author.name }} and ALL their books?');">
+            <button type="submit">Delete Author</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

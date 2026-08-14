@@ -1,0 +1,228 @@
+:root {
+    --color-bg: #f6f4ef;
+    --color-surface: #ffffff;
+    --color-text: #2b2620;
+    --color-muted: #726b5e;
+    --color-accent: #8a5a44;
+    --color-accent-dark: #6e4536;
+    --color-border: #e4ddd0;
+    --color-danger: #b3453b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Georgia", "Times New Roman", serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+}
+
+nav.topnav {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background: var(--color-accent-dark);
+}
+
+nav.topnav a {
+    color: #f6f4ef;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+nav.topnav a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    color: var(--color-accent-dark);
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    color: var(--color-muted);
+    margin-top: 0;
+}
+
+.flash {
+    background: #e8f3e6;
+    border: 1px solid #a9d1a3;
+    color: #2f5c2a;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.sort-links a {
+    color: var(--color-accent);
+    text-decoration: none;
+    margin-right: 0.75rem;
+    font-weight: 600;
+}
+
+.sort-links a.active {
+    text-decoration: underline;
+}
+
+.search-form input[type="text"] {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.search-form button,
+button,
+input[type="submit"] {
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.search-form button:hover,
+button:hover,
+input[type="submit"]:hover {
+    background: var(--color-accent-dark);
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem;
+}
+
+.book-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.book-card img {
+    align-self: center;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.book-card h3 {
+    margin: 0.3rem 0 0;
+    font-size: 1rem;
+}
+
+.book-card h3 a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.book-card h3 a:hover {
+    color: var(--color-accent);
+}
+
+.book-card .author-link {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.book-card .rating {
+    color: #b8860b;
+    font-size: 0.85rem;
+}
+
+.book-card .delete-form {
+    margin-top: auto;
+}
+
+.no-results {
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+form.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 420px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+form.stack label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+form.stack input,
+form.stack select {
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.detail-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    max-width: 500px;
+}
+
+.detail-card img {
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    margin-bottom: 1rem;
+}
+
+.danger-form button {
+    background: var(--color-danger);
+}
+
+.danger-form button:hover {
+    background: #8f342c;
+}
+
+.muted {
+    color: var(--color-muted);
+}
