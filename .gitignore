@@ -2,3 +2,4 @@
 .codio
 .settings
 .env
+__pycache__/
